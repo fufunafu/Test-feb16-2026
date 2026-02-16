@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Cost Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Wedding Cost Calculator</h1>
+    <p class="subtitle">Plan your perfect day within your budget</p>
+  </header>
+
+  <main>
+    <section class="budget-section">
+      <h2>Your Budget</h2>
+      <div class="budget-input-group">
+        <label for="totalBudget">Total Wedding Budget ($)</label>
+        <input type="number" id="totalBudget" placeholder="e.g. 30000" min="0" step="100">
+      </div>
+      <div class="budget-bar-container" id="budgetBarContainer" style="display:none;">
+        <div class="budget-bar">
+          <div class="budget-bar-fill" id="budgetBarFill"></div>
+        </div>
+        <p class="budget-summary" id="budgetSummary"></p>
+      </div>
+    </section>
+
+    <section class="categories">
+      <h2>Cost Categories</h2>
+
+      <div class="category-card" data-category="venue">
+        <div class="card-header">
+          <span class="card-icon">🏛️</span>
+          <h3>Venue &amp; Rentals</h3>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <label for="venueCost">Venue rental</label>
+            <input type="number" id="venueCost" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="venueDecor">Decorations &amp; rentals</label>
+            <input type="number" id="venueDecor" class="cost-input" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="card-subtotal">Subtotal: $<span class="subtotal-value" id="venueSubtotal">0</span></div>
+      </div>
+
+      <div class="category-card" data-category="catering">
+        <div class="card-header">
+          <span class="card-icon">🍽️</span>
+          <h3>Catering &amp; Drinks</h3>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <label for="guestCount">Number of guests</label>
+            <input type="number" id="guestCount" class="meta-input" placeholder="100" min="0">
+          </div>
+          <div class="field">
+            <label for="costPerPlate">Cost per plate ($)</label>
+            <input type="number" id="costPerPlate" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="barCost">Bar / drinks</label>
+            <input type="number" id="barCost" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="cakeCost">Wedding cake</label>
+            <input type="number" id="cakeCost" class="cost-input" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="card-subtotal">Subtotal: $<span class="subtotal-value" id="cateringSubtotal">0</span></div>
+      </div>
+
+      <div class="category-card" data-category="attire">
+        <div class="card-header">
+          <span class="card-icon">👗</span>
+          <h3>Attire &amp; Beauty</h3>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <label for="dressCost">Wedding dress / suit</label>
+            <input type="number" id="dressCost" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="groomAttire">Partner attire</label>
+            <input type="number" id="groomAttire" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="hairMakeup">Hair &amp; makeup</label>
+            <input type="number" id="hairMakeup" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="accessories">Accessories &amp; alterations</label>
+            <input type="number" id="accessories" class="cost-input" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="card-subtotal">Subtotal: $<span class="subtotal-value" id="attireSubtotal">0</span></div>
+      </div>
+
+      <div class="category-card" data-category="photo">
+        <div class="card-header">
+          <span class="card-icon">📸</span>
+          <h3>Photography &amp; Video</h3>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <label for="photographer">Photographer</label>
+            <input type="number" id="photographer" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="videographer">Videographer</label>
+            <input type="number" id="videographer" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="photoBooth">Photo booth</label>
+            <input type="number" id="photoBooth" class="cost-input" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="card-subtotal">Subtotal: $<span class="subtotal-value" id="photoSubtotal">0</span></div>
+      </div>
+
+      <div class="category-card" data-category="flowers">
+        <div class="card-header">
+          <span class="card-icon">💐</span>
+          <h3>Flowers &amp; Arrangements</h3>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <label for="bouquets">Bouquets</label>
+            <input type="number" id="bouquets" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="centerpieces">Centerpieces</label>
+            <input type="number" id="centerpieces" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="otherFlowers">Other floral arrangements</label>
+            <input type="number" id="otherFlowers" class="cost-input" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="card-subtotal">Subtotal: $<span class="subtotal-value" id="flowersSubtotal">0</span></div>
+      </div>
+
+      <div class="category-card" data-category="music">
+        <div class="card-header">
+          <span class="card-icon">🎵</span>
+          <h3>Music &amp; Entertainment</h3>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <label for="bandDj">Band / DJ</label>
+            <input type="number" id="bandDj" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="otherEntertainment">Other entertainment</label>
+            <input type="number" id="otherEntertainment" class="cost-input" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="card-subtotal">Subtotal: $<span class="subtotal-value" id="musicSubtotal">0</span></div>
+      </div>
+
+      <div class="category-card" data-category="stationery">
+        <div class="card-header">
+          <span class="card-icon">💌</span>
+          <h3>Stationery &amp; Invitations</h3>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <label for="invitations">Invitations &amp; save-the-dates</label>
+            <input type="number" id="invitations" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="programs">Programs &amp; signage</label>
+            <input type="number" id="programs" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="favors">Favors &amp; gifts</label>
+            <input type="number" id="favors" class="cost-input" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="card-subtotal">Subtotal: $<span class="subtotal-value" id="stationerySubtotal">0</span></div>
+      </div>
+
+      <div class="category-card" data-category="transport">
+        <div class="card-header">
+          <span class="card-icon">🚗</span>
+          <h3>Transportation</h3>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <label for="coupleTransport">Couple transport (limo, car)</label>
+            <input type="number" id="coupleTransport" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="guestTransport">Guest shuttle / transport</label>
+            <input type="number" id="guestTransport" class="cost-input" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="card-subtotal">Subtotal: $<span class="subtotal-value" id="transportSubtotal">0</span></div>
+      </div>
+
+      <div class="category-card" data-category="officiant">
+        <div class="card-header">
+          <span class="card-icon">💍</span>
+          <h3>Ceremony &amp; Officiant</h3>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <label for="officiant">Officiant fee</label>
+            <input type="number" id="officiant" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="rings">Wedding rings</label>
+            <input type="number" id="rings" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="marriageLicense">Marriage license</label>
+            <input type="number" id="marriageLicense" class="cost-input" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="card-subtotal">Subtotal: $<span class="subtotal-value" id="officiantSubtotal">0</span></div>
+      </div>
+
+      <div class="category-card" data-category="misc">
+        <div class="card-header">
+          <span class="card-icon">✨</span>
+          <h3>Miscellaneous</h3>
+        </div>
+        <div class="card-body">
+          <div class="field">
+            <label for="planner">Wedding planner / coordinator</label>
+            <input type="number" id="planner" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="insurance">Wedding insurance</label>
+            <input type="number" id="insurance" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="tips">Tips &amp; gratuities</label>
+            <input type="number" id="tips" class="cost-input" placeholder="0" min="0">
+          </div>
+          <div class="field">
+            <label for="otherMisc">Other expenses</label>
+            <input type="number" id="otherMisc" class="cost-input" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="card-subtotal">Subtotal: $<span class="subtotal-value" id="miscSubtotal">0</span></div>
+      </div>
+    </section>
+
+    <section class="totals-section" id="totalsSection">
+      <h2>Summary</h2>
+      <div class="breakdown" id="breakdown"></div>
+      <div class="grand-total">
+        <span>Grand Total</span>
+        <span class="grand-total-value" id="grandTotal">$0</span>
+      </div>
+      <div class="per-guest" id="perGuest" style="display:none;"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Wedding Cost Calculator &mdash; Plan your dream day</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
